@@ -11,20 +11,33 @@ A RESTful Laravel API for a classified ads platform with dynamic, category-speci
 
 ## Setup
 
-1. Clone the repository and install dependencies: composer install
+1. Clone the repository and install dependencies:
 
-2. Copy the environment file and generate an app key: 
+```bash
+composer install
+```
 
--cp .env.example .env
--php artisan key:generate
+2. Copy the environment file and generate an app key:
 
-3. Create the database in MySQL if it doesn't already exist(classified_ads): CREATE DATABASE classified_ads;
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+
+3. Create the database in MySQL if it doesn't already exist:
+
+```sql
+CREATE DATABASE classified_ads;
+```
 
 Set your database credentials in `.env`:
+
+```env
 DB_CONNECTION=mysql
 DB_DATABASE=classified_ads
 DB_USERNAME=root
 DB_PASSWORD=
+```
 
 
 4. Run migrations and seed the database: php artisan migrate:fresh --seed
