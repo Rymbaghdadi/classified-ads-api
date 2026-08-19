@@ -122,3 +122,17 @@ Run the automated test suite: php artisan test
 Covers `POST /api/v1/ads`: a successful submission with valid dynamic fields, a validation
 failure when a required dynamic field is missing, and rejection of unauthenticated requests.
 
+## Postman Collection
+
+A Postman collection covering all endpoints (register, login, create ad, list my ads,
+view a single ad) is included at `postman_collection.json`.
+
+To use it:
+
+1. Open Postman → Import → select `postman_collection.json`.
+2. In the collection's Variables tab, set `base_url` to your local server URL
+   (e.g. `http://127.0.0.1:8080/api` — check your terminal for the exact port
+   `php artisan serve` printed).
+3. Run the Register request to create a user and get a token from the response.
+4. Paste that token into the collection's `token` variable (Current Value).
+5. All authenticated requests (Create Ad, My Ads) will then use that token automatically.
