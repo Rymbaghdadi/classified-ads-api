@@ -40,17 +40,23 @@ DB_PASSWORD=
 ```
 
 
-4. Run migrations and seed the database: php artisan migrate:fresh --seed
+4. Run migrations and seed the database:
 
-   This fetches all categories and category-specific fields from the external OLX API
-   (`https://api-prod.olx-dubizzle.com/api/v1/categories` and
-   `https://api-prod.olx-dubizzle.com/api/v1/categoryFields`) and stores them locally.
-   The seeder is idempotent — running `php artisan db:seed` again will not create duplicate rows,
-   since categories, fields, and options are matched by their external IDs.
+```bash
+php artisan migrate:fresh --seed
+```
 
-   Note: this seed process crawls the full category tree and can take a couple of minutes.
+This fetches all categories and category-specific fields from the external OLX API (`https://api-prod.olx-dubizzle.com/api/v1/categories` and `https://api-prod.olx-dubizzle.com/api/v1/categoryFields`) and stores them locally.
 
-5. Start the server: php artisan serve
+The seeder is idempotent — running `php artisan db:seed` again will not create duplicate rows, since categories, fields, and options are matched by their external IDs.
+
+> **Note:** This seed process crawls the full category tree and can take a couple of minutes.
+
+5. Start the server:
+
+```bash
+php artisan serve
+```
 
 ## Authentication
 
