@@ -1,0 +1,452 @@
+{
+  "info": {
+    "_postman_id": "1be5ae2f-bc60-47a2-b87a-8b99de39ad30",
+    "name": "OLX Classified Ads API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "26450810"
+  },
+  "item": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Rym Baghdadi\",\r\n  \"email\": \"rym@example.com\",\r\n  \"password\": \"password123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/register",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Test: POST /api/v1/ads",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"category_id\": 1,\r\n  \"title\": \"Test ad\",\r\n  \"price\": 100\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/v1/ads",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "v1",
+            "ads"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "login wrong pass",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"rym@example.com\",\r\n  \"password\": \"wrongpassword\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/login",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "login with token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"rym@example.com\",\r\n  \"password\": \"password123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/login",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Ad unauth",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"category_id\": 2,\r\n  \"title\": \"Toyota Corolla 2020\",\r\n  \"description\": \"Well maintained, single owner\",\r\n  \"price\": 15000\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/v1/ads",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "v1",
+            "ads"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "dynamic required-field validation",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"category_id\": 2,\r\n  \"title\": \"Toyota Corolla 2020\",\r\n  \"description\": \"Well maintained, single owner\",\r\n  \"price\": 15000\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/v1/ads",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "v1",
+            "ads"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "fully valid ad",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"category_id\": 2,\r\n  \"title\": \"Toyota Corolla 2020\",\r\n  \"description\": \"Well maintained, single owner\",\r\n  \"price\": 15000,\r\n  \"fields\": {\r\n    \"make\": \"65\",\r\n    \"price_type\": \"price\",\r\n    \"year\": 2020,\r\n    \"mileage\": 45000,\r\n    \"transmission\": [\"2\"],\r\n    \"color\": [\"12\"],\r\n    \"body_type\": [\"3\"],\r\n    \"new_used\": [\"2\"],\r\n    \"petrol\": [\"3\"]\r\n  }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/v1/ads",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "v1",
+            "ads"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET /my-ads without a token",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/v1/my-ads",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "v1",
+            "my-ads"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET /my-ads with a token",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/v1/my-ads",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "v1",
+            "my-ads"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Register a second user",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Second User\",\r\n  \"email\": \"second@example.com\",\r\n  \"password\": \"password123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/register",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET /my-ads using the second user's token",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "3|dcwM9a51OG8mzvyrUf1PrcxS545ucCthPsAHBULCca39a24d",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/v1/my-ads",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "v1",
+            "my-ads"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET /ads/{id}",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/v1/ads/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "v1",
+            "ads",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET /ads/{id} with a non-existent id",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/v1/ads/99999",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "v1",
+            "ads",
+            "99999"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8080/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}
